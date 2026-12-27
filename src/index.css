@@ -609,3 +609,21 @@ main {
 .source-link p {
   overflow-wrap: anywhere;
 }
+
+.lang-switch {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.nav-links .lang-btn {
+  border: 1px solid var(--border);
+  background: #0a1110;
+  padding: 0.25rem 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.nav-links .lang-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}

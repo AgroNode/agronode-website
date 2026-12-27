@@ -49,26 +49,17 @@ Preview build output:
 npm run preview
 ```
 
-## Environment
+## Languages and SEO
 
-Set production site URL for canonical, Open Graph URL, robots and sitemap generation:
+Every language has its own URL: `/` (English), `/de/`, `/fr/`, `/es/` and `/it/`. All texts are in `src/i18n/translations.ts`.
 
-```bash
-VITE_SITE_URL=https://example.com
-```
+`npm run build` runs `scripts/prerender.mjs`, which writes a static HTML page per language with its title, description, canonical, hreflang, Open Graph and structured data, plus `robots.txt` and `sitemap.xml`.
 
-Example:
+The site address comes from `VITE_SITE_URL`, then from Vercel's production domain, then from the default in `scripts/prerender.mjs`:
 
 ```bash
 VITE_SITE_URL=https://agronode.example npm run build
 ```
-
-## SEO assets
-
-Generated automatically before dev/build/preview by `scripts/generate-seo.mjs`:
-
-- `public/robots.txt`
-- `public/sitemap.xml`
 
 ## Project structure
 
@@ -77,6 +68,8 @@ src/
 ├── components/
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
+│   ├── WhatIs.tsx
+│   ├── Features.tsx
 │   ├── Architecture.tsx
 │   ├── UseCases.tsx
 │   ├── TelemetryDemo.tsx
@@ -85,13 +78,13 @@ src/
 │   ├── TechStack.tsx
 │   ├── OpenSource.tsx
 │   ├── Roadmap.tsx
+│   ├── Faq.tsx
 │   ├── Fosdem.tsx
 │   └── Footer.tsx
-├── data/
-│   └── project.ts
-├── config/
-│   └── site.ts
+├── i18n/
+│   └── translations.ts
 ├── App.tsx
+├── entry-server.tsx
 ├── main.tsx
 └── index.css
 ```

@@ -1,28 +1,30 @@
+import { useI18n } from '../i18n/useI18n'
+
 function Hero() {
+  const { content } = useI18n()
+  const { hero, nav } = content
+
   return (
     <section id="top" className="section hero" aria-labelledby="hero-title">
-      <div className="badge">OPEN SOURCE · IoT</div>
-      <h1 id="hero-title">Open infrastructure for the physical world.</h1>
-      <p className="lead">
-        AgroNode connects sensors, devices and real-world environments to modern software
-        infrastructure.
-      </p>
+      <div className="badge">{hero.badge}</div>
+      <h1 id="hero-title">{hero.title}</h1>
+      <p className="lead">{hero.lead}</p>
 
-      <div className="hero-flow" aria-label="AgroNode data flow">
-        {['ESP32', 'MQTT', 'AgroNode', 'Data', 'Dashboard'].map((item, index) => (
+      <div className="hero-flow" role="group" aria-label={hero.flowAria}>
+        {hero.flow.map((item, index) => (
           <div key={item} className="flow-step">
             <div className="flow-node">{item}</div>
-            {index < 4 && <span className="flow-arrow">↓</span>}
+            {index < hero.flow.length - 1 && <span className="flow-arrow" aria-hidden="true">↓</span>}
           </div>
         ))}
       </div>
 
       <div className="hero-actions">
         <a className="button" href="https://github.com/AgroNode/agronode" target="_blank" rel="noreferrer">
-          View on GitHub
+          {nav.github}
         </a>
         <a className="button secondary" href="#live-demo">
-          Live Demo
+          {nav.demo}
         </a>
       </div>
     </section>

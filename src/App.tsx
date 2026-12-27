@@ -1,55 +1,43 @@
-import { lazy, Suspense, useEffect } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import { siteUrl } from './config/site'
-import { useI18n } from './i18n/I18nProvider'
-
-const Features = lazy(() => import('./components/Features'))
-const Architecture = lazy(() => import('./components/Architecture'))
-const UseCases = lazy(() => import('./components/UseCases'))
-const TelemetryDemo = lazy(() => import('./components/TelemetryDemo'))
-const Hardware = lazy(() => import('./components/Hardware'))
-const Security = lazy(() => import('./components/Security'))
-const TechStack = lazy(() => import('./components/TechStack'))
-const OpenSource = lazy(() => import('./components/OpenSource'))
-const Roadmap = lazy(() => import('./components/Roadmap'))
-const Fosdem = lazy(() => import('./components/Fosdem'))
-const Footer = lazy(() => import('./components/Footer'))
+import Architecture from './components/Architecture'
+import Faq from './components/Faq'
+import Features from './components/Features'
+import Footer from './components/Footer'
+import Fosdem from './components/Fosdem'
+import Hardware from './components/Hardware'
+import Hero from './components/Hero'
+import Navbar from './components/Navbar'
+import OpenSource from './components/OpenSource'
+import Roadmap from './components/Roadmap'
+import Security from './components/Security'
+import TechStack from './components/TechStack'
+import TelemetryDemo from './components/TelemetryDemo'
+import UseCases from './components/UseCases'
+import WhatIs from './components/WhatIs'
+import { useI18n } from './i18n/useI18n'
 
 function App() {
-  const { content, language } = useI18n()
-
-  useEffect(() => {
-    document.documentElement.lang = language
-    document.title = content.meta.title
-
-    const metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (metaDescription) metaDescription.content = content.meta.description
-
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (canonical) canonical.href = `${siteUrl}/`
-
-    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
-    if (ogUrl) ogUrl.content = `${siteUrl}/`
-
-    const twitterUrl = document.querySelector<HTMLMetaElement>('meta[name="twitter:url"]')
-    if (twitterUrl) twitterUrl.content = `${siteUrl}/`
-  }, [content.meta.description, content.meta.title, language])
+  const { content } = useI18n()
 
   return (
     <>
+      <a className="skip-link" href="#content">{content.nav.skip}</a>
+      <Navbar />
+
       <main id="content">
-        <Suspense fallback={null}>
-          <Features />
-          <Architecture />
-          <UseCases />
-          <TelemetryDemo />
-          <Hardware />
-          <Security />
-          <TechStack />
-          <OpenSource />
-          <Roadmap />
-          <Fosdem />
-        </Suspense>
+        <Hero />
+        <WhatIs />
+        <Features />
+        <Architecture />
+        <UseCases />
+        <TelemetryDemo />
+        <Hardware />
+        <Security />
+        <TechStack />
+        <OpenSource />
+        <Roadmap />
+        <Faq />
+        <Fosdem />
 
         <section id="contributing" className="section" aria-labelledby="contributing-title">
           <h2 id="contributing-title">{content.contributing.title}</h2>
@@ -62,9 +50,7 @@ function App() {
         </section>
       </main>
 
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+      <Footer />
 
       <Analytics />
     </>

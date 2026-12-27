@@ -4,12 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/generate-seo.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/generate-seo.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.tmp/ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "prepreview": "node scripts/generate-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useI18n } from '../i18n/I18nProvider'
+import { useI18n } from '../i18n/useI18n'
 
 type TelemetryState = {
   temperature: number
@@ -26,12 +26,13 @@ function TelemetryDemo() {
     soil: 43,
     battery: 81,
     signal: -62,
-    lastSeen: formatLastSeen(),
+    lastSeen: '–',
     status: 'online',
   })
 
   const [series, setSeries] = useState<number[]>(() =>
-    Array.from({ length: historyLength }, () => Number(randomRange(22.5, 25.2).toFixed(1))),
+    // Fixed start values: the prerendered HTML and the first client render must match.
+    Array.from({ length: historyLength }, (_, index) => Number((23.9 + Math.sin(index * 0.9)).toFixed(1))),
   )
 
   useEffect(() => {

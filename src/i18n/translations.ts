@@ -1,15 +1,25 @@
-export type Language = 'en' | 'it' | 'de'
+export const languages = ['en', 'de', 'fr', 'es', 'it'] as const
 
-export const languageLabels: Record<Language, string> = {
-  en: 'EN',
-  it: 'IT',
-  de: 'DE',
+export type Language = (typeof languages)[number]
+
+export const languageNames: Record<Language, string> = {
+  en: 'English',
+  de: 'Deutsch',
+  fr: 'Français',
+  es: 'Español',
+  it: 'Italiano',
 }
+
+// Every language has its own URL so that search engines can index it. English is at the root.
+export const languagePath = (language: Language) => (language === 'en' ? '/' : `/${language}/`)
+
+export const languageFromPath = (pathname: string): Language =>
+  languages.find((language) => language === pathname.split('/')[1]) ?? 'en'
 
 export const translations = {
   en: {
     meta: {
-      title: 'AgroNode · Open infrastructure for the physical world',
+      title: 'Open-Source Greenhouse Monitoring with ESP32 | AgroNode',
       description:
         'AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.',
     },
@@ -25,7 +35,7 @@ export const translations = {
     },
     hero: {
       badge: 'OPEN SOURCE · IoT',
-      title: 'Open infrastructure for the physical world.',
+      title: 'Open-source greenhouse monitoring.',
       lead: 'AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.',
       flowAria: 'AgroNode data flow',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Data', 'Dashboard'],
@@ -161,6 +171,17 @@ export const translations = {
         '2027': ['X.509 device certificates and mTLS', 'Separate ingestion service', 'OpenTelemetry tracing', 'Weather, Telegram, email and Home Assistant integrations', 'Automated irrigation', 'Bee monitoring', 'Edge AI', 'Additional hardware integrations'],
       },
     },
+    faq: {
+      title: 'Frequently asked questions',
+      items: [
+        { question: 'Is AgroNode free?', answer: 'Yes. The code is open source under the MIT license. You only pay for your own sensors and server.' },
+        { question: 'What hardware do I need?', answer: 'An ESP32 board with a DHT22 temperature and humidity sensor, Wi-Fi, and a computer or server that runs Docker.' },
+        { question: 'Do I need a cloud subscription?', answer: 'No. AgroNode is self-hosted, so the readings stay on the server you choose.' },
+        { question: 'Can it control fans or pumps?', answer: 'A rule can send an activation command to an ESP32 receiver that switches equipment. Full irrigation automation is planned.' },
+        { question: 'Does it send email or SMS alerts?', answer: 'Not yet. Today the dashboard shows readings that are outside the allowed range. Email and Telegram notifications are planned.' },
+        { question: 'Can I use it in California or in the EU?', answer: 'Yes. AgroNode is not tied to a region or a hosted service. Growers in California, Germany, France, Spain, Italy and elsewhere can run it on their own server.' },
+      ],
+    },
     fosdem: {
       title: 'Preparing AgroNode for FOSDEM 2027',
       copy: 'AgroNode is being prepared as an open-source IoT project demonstrating embedded devices, MQTT, device identity, backend infrastructure, telemetry and real-world deployments.',
@@ -180,7 +201,7 @@ export const translations = {
   },
   it: {
     meta: {
-      title: 'AgroNode · Infrastruttura aperta per il mondo fisico',
+      title: 'Monitoraggio serre open source con ESP32 | AgroNode',
       description:
         'AgroNode è una piattaforma IoT open-source per serre e agricoltura: sensori ESP32, MQTT, un backend Go e una dashboard in tempo reale.',
     },
@@ -196,7 +217,7 @@ export const translations = {
     },
     hero: {
       badge: 'OPEN SOURCE · IoT',
-      title: 'Infrastruttura aperta per il mondo fisico.',
+      title: 'Monitoraggio delle serre open source.',
       lead: 'AgroNode è una piattaforma IoT open-source per serre e agricoltura: sensori ESP32, MQTT, un backend Go e una dashboard in tempo reale.',
       flowAria: 'Flusso dati AgroNode',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Dati', 'Dashboard'],
@@ -324,6 +345,17 @@ export const translations = {
         '2027': ['Certificati X.509 per i dispositivi e mTLS', 'Servizio di ingestione separato', 'Tracing OpenTelemetry', 'Integrazioni meteo, Telegram, email e Home Assistant', 'Irrigazione automatizzata', 'Monitoraggio api', 'Edge AI', 'Integrazioni hardware aggiuntive'],
       },
     },
+    faq: {
+      title: 'Domande frequenti',
+      items: [
+        { question: 'AgroNode è gratuito?', answer: 'Sì. Il codice è open source con licenza MIT. Si pagano solo i propri sensori e il proprio server.' },
+        { question: 'Quale hardware serve?', answer: 'Una scheda ESP32 con un sensore di temperatura e umidità DHT22, il Wi-Fi e un computer o server con Docker.' },
+        { question: 'Serve un abbonamento cloud?', answer: 'No. AgroNode si installa sul proprio server, quindi le letture restano dove si sceglie di conservarle.' },
+        { question: 'Può controllare ventole o pompe?', answer: 'Una regola può inviare un comando di attivazione a un ricevitore ESP32 che comanda le apparecchiature. L’automazione completa dell’irrigazione è pianificata.' },
+        { question: 'Invia avvisi via email o SMS?', answer: 'Non ancora. Oggi la dashboard mostra le letture fuori dall’intervallo consentito. Le notifiche via email e Telegram sono pianificate.' },
+        { question: 'Si può usare in Italia e nel resto dell’UE?', answer: 'Sì. AgroNode non è legato a una regione o a un servizio in hosting. Le aziende agricole possono usarlo sul proprio server, in Italia e altrove.' },
+      ],
+    },
     fosdem: {
       title: 'Preparazione di AgroNode per FOSDEM 2027',
       copy: 'AgroNode viene preparato come progetto IoT open-source che dimostra dispositivi embedded, MQTT, identità dispositivo, infrastruttura backend, telemetria e deployment reali.',
@@ -343,7 +375,7 @@ export const translations = {
   },
   de: {
     meta: {
-      title: 'AgroNode · Offene Infrastruktur für die physische Welt',
+      title: 'Gewächshaus-Überwachung mit ESP32, Open Source | AgroNode',
       description:
         'AgroNode ist eine Open-Source-IoT-Plattform für Gewächshäuser und Landwirtschaft: ESP32-Sensoren, MQTT, ein Go-Backend und ein Live-Dashboard.',
     },
@@ -359,7 +391,7 @@ export const translations = {
     },
     hero: {
       badge: 'OPEN SOURCE · IoT',
-      title: 'Offene Infrastruktur für die physische Welt.',
+      title: 'Open-Source-Überwachung für Gewächshäuser.',
       lead: 'AgroNode ist eine Open-Source-IoT-Plattform für Gewächshäuser und Landwirtschaft: ESP32-Sensoren, MQTT, ein Go-Backend und ein Live-Dashboard.',
       flowAria: 'AgroNode Datenfluss',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Daten', 'Dashboard'],
@@ -487,6 +519,17 @@ export const translations = {
         '2027': ['X.509-Gerätezertifikate und mTLS', 'Separater Ingestion-Dienst', 'OpenTelemetry-Tracing', 'Integrationen für Wetter, Telegram, E-Mail und Home Assistant', 'Automatisierte Bewässerung', 'Bienenmonitoring', 'Edge AI', 'Zusätzliche Hardware-Integrationen'],
       },
     },
+    faq: {
+      title: 'Häufige Fragen',
+      items: [
+        { question: 'Ist AgroNode kostenlos?', answer: 'Ja. Der Code ist Open Source unter der MIT-Lizenz. Kosten entstehen nur für eigene Sensoren und den eigenen Server.' },
+        { question: 'Welche Hardware brauche ich?', answer: 'Ein ESP32-Board mit DHT22-Sensor für Temperatur und Luftfeuchte, WLAN und einen Computer oder Server mit Docker.' },
+        { question: 'Brauche ich ein Cloud-Abo?', answer: 'Nein. AgroNode läuft auf dem eigenen Server, die Messwerte bleiben also dort, wo Sie es festlegen.' },
+        { question: 'Kann AgroNode Lüfter oder Pumpen steuern?', answer: 'Eine Regel kann einen Aktivierungsbefehl an einen ESP32-Empfänger senden, der Geräte schaltet. Eine vollständige Bewässerungsautomatik ist geplant.' },
+        { question: 'Gibt es Warnungen per E-Mail oder SMS?', answer: 'Noch nicht. Heute zeigt das Dashboard Messwerte außerhalb des erlaubten Bereichs an. Benachrichtigungen per E-Mail und Telegram sind geplant.' },
+        { question: 'Kann ich AgroNode in Deutschland und der EU einsetzen?', answer: 'Ja. AgroNode ist weder an eine Region noch an einen gehosteten Dienst gebunden. Betriebe in Deutschland und anderswo können es auf dem eigenen Server betreiben.' },
+      ],
+    },
     fosdem: {
       title: 'AgroNode für FOSDEM 2027 vorbereiten',
       copy: 'AgroNode wird als Open-Source-IoT-Projekt vorbereitet, das Embedded-Geräte, MQTT, Geräteidentität, Backend-Infrastruktur, Telemetrie und reale Deployments demonstriert.',
@@ -502,6 +545,334 @@ export const translations = {
       github: 'GitHub',
       docs: 'Dokumentation',
       contributing: 'Mitwirken',
+    },
+  },
+  fr: {
+    meta: {
+      title: 'Surveillance de serre connectée open source | AgroNode',
+      description:
+        'AgroNode est une plateforme IoT open source pour les serres et l’agriculture : capteurs ESP32, MQTT, backend Go et tableau de bord en temps réel.',
+    },
+    nav: {
+      features: 'Fonctionnalités',
+      architecture: 'Architecture',
+      useCases: 'Cas d’usage',
+      demo: 'Démo',
+      hardware: 'Matériel',
+      roadmap: 'Feuille de route',
+      github: 'GitHub',
+      skip: 'Aller au contenu',
+    },
+    hero: {
+      badge: 'OPEN SOURCE · IoT',
+      title: 'Surveillance de serre open source.',
+      lead: 'AgroNode est une plateforme IoT open source pour les serres et l’agriculture : capteurs ESP32, MQTT, backend Go et tableau de bord en temps réel.',
+      flowAria: 'Flux de données AgroNode',
+      flow: ['ESP32', 'MQTT', 'AgroNode', 'Données', 'Tableau de bord'],
+    },
+    whatIs: {
+      title: 'Qu’est-ce qu’AgroNode ?',
+      copy: 'AgroNode collecte les mesures des capteurs ESP32 via MQTT, les enregistre sous forme de séries temporelles, évalue des règles et affiche le tout sur un tableau de bord en temps réel. Quand une règle se déclenche, elle peut envoyer une commande à un autre appareil, par exemple le contrôleur d’un ventilateur ou d’une pompe. Le projet est open source sous licence MIT et fonctionne sur votre propre serveur avec Docker Compose.',
+      audienceAria: 'Publics principaux',
+      audience: ['Participants au FOSDEM', 'Développeurs open source', 'Développeurs IoT', 'Développeurs embarqués', 'Développeurs backend', 'Ingénieurs DevOps', 'Makers', 'Chercheurs', 'Futurs contributeurs'],
+    },
+    features: {
+      title: 'Ce que fait AgroNode',
+      copy: 'Ces fonctionnalités sont déjà dans le dépôt principal.',
+      items: [
+        { title: 'Tableau de bord en temps réel', copy: 'Les mesures arrivent par WebSocket dès que les appareils les envoient, avec un historique graphique pour chaque capteur.' },
+        { title: 'Règles à seuil et règles floues', copy: 'Fixez une simple limite min/max ou combinez plusieurs capteurs dans des règles à réaction progressive.' },
+        { title: 'Commande des appareils', copy: 'Une règle peut envoyer une commande d’activation via MQTT au même appareil ou à un autre.' },
+        { title: 'Appareils et organisations', copy: 'Un registre des appareils avec état et force du signal, et un accès séparé pour chaque organisation.' },
+        { title: 'Stockage de séries temporelles', copy: 'TimescaleDB conserve les mesures, tandis que PostgreSQL contient les appareils, les utilisateurs et les règles.' },
+        { title: 'Supervision et accès IA', copy: 'Prometheus et Grafana surveillent le système. Un serveur MCP permet aux assistants IA de lire les appareils et la télémétrie.' },
+      ],
+    },
+    architecture: {
+      title: 'Architecture',
+      copy: 'Le parcours complet de la télémétrie, des appareils embarqués au stockage et aux applications.',
+      ariaLabel: 'Schéma d’architecture',
+      nodes: ['Capteurs', 'ESP32', 'MQTT', 'VerneMQ', 'API AgroNode', 'PostgreSQL / TimescaleDB', 'Tableau de bord React'],
+    },
+    useCases: {
+      title: 'Cas d’usage concrets',
+      copy: 'Les fonctions disponibles sont séparées des fonctions prévues.',
+      implemented: 'Disponible',
+      planned: 'Prévu',
+      cards: [
+        {
+          title: 'Serre',
+          summary: 'Suivi de la température et de l’humidité avec règles automatiques.',
+          implemented: ['Télémétrie de température et d’humidité (DHT22)', 'Règles à seuil et règles floues', 'Commandes d’activation vers d’autres appareils'],
+          planned: ['Firmware pour capteurs d’humidité du sol', 'Données météo dans les règles'],
+        },
+        {
+          title: 'Verger',
+          summary: 'Suivi de l’environnement à l’échelle d’un verger.',
+          implemented: ['Plusieurs appareils par organisation', 'Suivi de l’état et du signal des appareils'],
+          planned: ['Couverture étendue des nœuds distants', 'Intégration de l’irrigation'],
+        },
+        {
+          title: 'Suivi des abeilles',
+          summary: 'D’abord la télémétrie environnementale ; l’audio et l’analyse par apprentissage automatique sont prévus.',
+          implemented: ['Chaîne de télémétrie générique pour capteurs'],
+          planned: ['Poids de la ruche avec HX711', 'Acquisition audio INMP441', 'Analyse des ruches par apprentissage automatique'],
+        },
+      ],
+    },
+    demo: {
+      title: 'Démo de télémétrie',
+      copy: 'Valeurs simulées, uniquement à titre de démonstration.',
+      tag: 'DONNÉES DE DÉMO',
+      labels: {
+        temperature: 'Température',
+        humidity: 'Humidité',
+        soilMoisture: 'Humidité du sol',
+        battery: 'Batterie',
+        signalStrength: 'Force du signal',
+        deviceStatus: 'État de l’appareil',
+        lastSeen: 'Dernière activité',
+        trendAria: 'Courbe de télémétrie',
+      },
+      status: {
+        online: 'en ligne',
+        degraded: 'dégradé',
+      },
+    },
+    hardware: {
+      title: 'Matériel',
+      copy: 'Cartes et capteurs avec firmware dans le dépôt, et matériel prévu ensuite.',
+      groups: [
+        { key: 'boards', title: 'Cartes', items: ['ESP32', 'ESP8266'], planned: false },
+        { key: 'climate', title: 'Température et humidité', items: ['DHT22'], planned: false },
+        { key: 'precision', title: 'Climat de précision', items: ['SHT31'], planned: true },
+        { key: 'soil', title: 'Sol', items: ['Capteurs d’humidité du sol'], planned: true },
+        { key: 'weight', title: 'Poids', items: ['HX711 + cellule de charge'], planned: true },
+        { key: 'audio', title: 'Audio', items: ['INMP441'], planned: true },
+        { key: 'edge', title: 'Edge/Passerelle', items: ['Raspberry Pi'], planned: true },
+      ],
+    },
+    security: {
+      title: 'Enregistrement sécurisé des appareils',
+      copy: 'En production, chaque appareil s’enregistre une seule fois avec un jeton à usage unique et reçoit ses propres identifiants MQTT. Le broker vérifie ensuite chaque connexion et n’autorise un appareil à publier que sur ses propres topics.',
+      ariaLabel: 'Flux de sécurité',
+      plannedNote: 'Prévu : certificats X.509 par appareil et mTLS.',
+      flow: ['Jeton à usage unique', 'Enregistrement HTTPS', 'Identité de l’appareil', 'MQTT sur TLS', 'ACL par appareil', 'Télémétrie'],
+    },
+    stack: {
+      title: 'Technologies',
+      copy: 'Les technologies utilisées pour l’embarqué, le transport, le backend et le frontend.',
+      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'TLS', '.NET', 'Prometheus', 'Grafana'],
+    },
+    openSource: {
+      title: 'Développé en public.',
+      copy: 'AgroNode est développé publiquement, pour des contributeurs venus de l’embarqué comme du logiciel.',
+      links: [
+        { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+        { label: 'Tickets', href: 'https://github.com/AgroNode/agronode/issues' },
+        { label: 'Documentation', href: 'https://github.com/AgroNode/agronode/tree/main/agronode/docs' },
+        { label: 'Feuille de route', href: 'https://github.com/AgroNode/agronode/blob/main/agronode/docs/ARCHITECTURE_ROADMAP.md' },
+        { label: 'Contribuer', href: 'https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md' },
+      ],
+    },
+    roadmap: {
+      title: 'Feuille de route',
+      plannedTag: 'PRÉVU',
+      years: {
+        '2026': ['Registre des appareils', 'Provisionnement sécurisé', 'Intégration de VerneMQ', 'TimescaleDB', 'Règles floues', 'Serveur MCP', 'Déploiement en serre', 'Déploiement en verger'],
+        '2027': ['Certificats X.509 par appareil et mTLS', 'Service d’ingestion séparé', 'Traçage OpenTelemetry', 'Intégrations météo, Telegram, e-mail et Home Assistant', 'Irrigation automatisée', 'Suivi des abeilles', 'Edge AI', 'Autres matériels pris en charge'],
+      },
+    },
+    faq: {
+      title: 'Questions fréquentes',
+      items: [
+        { question: 'AgroNode est-il gratuit ?', answer: 'Oui. Le code est open source sous licence MIT. Vous ne payez que vos capteurs et votre serveur.' },
+        { question: 'Quel matériel faut-il ?', answer: 'Une carte ESP32 avec un capteur de température et d’humidité DHT22, le Wi-Fi et un ordinateur ou un serveur avec Docker.' },
+        { question: 'Faut-il un abonnement cloud ?', answer: 'Non. AgroNode s’installe sur votre propre serveur : les mesures restent là où vous le décidez.' },
+        { question: 'Peut-il commander des ventilateurs ou des pompes ?', answer: 'Une règle peut envoyer une commande d’activation à un récepteur ESP32 qui pilote l’équipement. L’automatisation complète de l’irrigation est prévue.' },
+        { question: 'Envoie-t-il des alertes par e-mail ou SMS ?', answer: 'Pas encore. Aujourd’hui, le tableau de bord signale les mesures hors de la plage autorisée. Les notifications par e-mail et Telegram sont prévues.' },
+        { question: 'Peut-on l’utiliser en France et dans l’UE ?', answer: 'Oui. AgroNode n’est lié ni à une région ni à un service hébergé. Les exploitations peuvent l’utiliser sur leur propre serveur, en France comme ailleurs.' },
+      ],
+    },
+    fosdem: {
+      title: 'AgroNode se prépare pour le FOSDEM 2027',
+      copy: 'AgroNode est préparé comme un projet IoT open source qui présente les appareils embarqués, MQTT, l’identité des appareils, l’infrastructure backend, la télémétrie et des déploiements réels.',
+      items: ['Appareils embarqués', 'MQTT', 'Identité des appareils', 'Infrastructure backend', 'Télémétrie', 'Déploiements réels'],
+    },
+    contributing: {
+      title: 'Contribuer',
+      copy: 'AgroNode accueille des contributeurs de l’embarqué, du backend, du frontend, du DevOps et de la recherche. Les tickets ouverts et le guide de contribution sont dans le dépôt principal.',
+      cta: 'Commencer à contribuer',
+    },
+    footer: {
+      slogan: 'Une infrastructure ouverte pour le monde physique.',
+      github: 'GitHub',
+      docs: 'Documentation',
+      contributing: 'Contribuer',
+    },
+  },
+  es: {
+    meta: {
+      title: 'Monitorización de invernaderos open source | AgroNode',
+      description:
+        'AgroNode es una plataforma IoT de código abierto para invernaderos y agricultura: sensores ESP32, MQTT, un backend en Go y un panel en tiempo real.',
+    },
+    nav: {
+      features: 'Funciones',
+      architecture: 'Arquitectura',
+      useCases: 'Casos de uso',
+      demo: 'Demo',
+      hardware: 'Hardware',
+      roadmap: 'Hoja de ruta',
+      github: 'GitHub',
+      skip: 'Ir al contenido',
+    },
+    hero: {
+      badge: 'OPEN SOURCE · IoT',
+      title: 'Monitorización de invernaderos de código abierto.',
+      lead: 'AgroNode es una plataforma IoT de código abierto para invernaderos y agricultura: sensores ESP32, MQTT, un backend en Go y un panel en tiempo real.',
+      flowAria: 'Flujo de datos de AgroNode',
+      flow: ['ESP32', 'MQTT', 'AgroNode', 'Datos', 'Panel'],
+    },
+    whatIs: {
+      title: '¿Qué es AgroNode?',
+      copy: 'AgroNode recoge las lecturas de los sensores ESP32 mediante MQTT, las guarda como series temporales, evalúa reglas y lo muestra todo en un panel en tiempo real. Cuando se activa una regla, puede enviar una orden a otro dispositivo, como el controlador de un ventilador o de una bomba. Es de código abierto con licencia MIT y funciona en tu propio servidor con Docker Compose.',
+      audienceAria: 'Público principal',
+      audience: ['Asistentes a FOSDEM', 'Desarrolladores open source', 'Desarrolladores IoT', 'Desarrolladores de sistemas embebidos', 'Desarrolladores backend', 'Ingenieros DevOps', 'Makers', 'Investigadores', 'Futuros colaboradores'],
+    },
+    features: {
+      title: 'Qué hace AgroNode',
+      copy: 'Estas funciones ya están en el repositorio principal.',
+      items: [
+        { title: 'Panel en tiempo real', copy: 'Las lecturas llegan por WebSocket en cuanto los dispositivos las envían, con gráficos históricos de cada sensor.' },
+        { title: 'Reglas de umbral y difusas', copy: 'Define un simple límite mín./máx. o combina varios sensores en reglas que reaccionan de forma gradual.' },
+        { title: 'Control de dispositivos', copy: 'Una regla puede enviar una orden de activación por MQTT al mismo dispositivo o a otro.' },
+        { title: 'Dispositivos y organizaciones', copy: 'Un registro de dispositivos con estado e intensidad de señal, y acceso separado para cada organización.' },
+        { title: 'Almacenamiento de series temporales', copy: 'TimescaleDB guarda las lecturas, mientras que PostgreSQL contiene dispositivos, usuarios y reglas.' },
+        { title: 'Supervisión y acceso para IA', copy: 'Prometheus y Grafana supervisan el sistema. Un servidor MCP permite a los asistentes de IA leer dispositivos y telemetría.' },
+      ],
+    },
+    architecture: {
+      title: 'Arquitectura',
+      copy: 'El recorrido completo de la telemetría, desde los dispositivos embebidos hasta el almacenamiento y las aplicaciones.',
+      ariaLabel: 'Diagrama de arquitectura',
+      nodes: ['Sensores', 'ESP32', 'MQTT', 'VerneMQ', 'API de AgroNode', 'PostgreSQL / TimescaleDB', 'Panel React'],
+    },
+    useCases: {
+      title: 'Casos de uso reales',
+      copy: 'Las funciones disponibles están separadas de las previstas.',
+      implemented: 'Disponible',
+      planned: 'Previsto',
+      cards: [
+        {
+          title: 'Invernadero',
+          summary: 'Monitorización de temperatura y humedad con reglas automáticas.',
+          implemented: ['Telemetría de temperatura y humedad (DHT22)', 'Reglas de umbral y difusas', 'Órdenes de activación a otros dispositivos'],
+          planned: ['Firmware para sensores de humedad del suelo', 'Datos meteorológicos en las reglas'],
+        },
+        {
+          title: 'Huerto frutal',
+          summary: 'Monitorización ambiental en todo el huerto.',
+          implemented: ['Varios dispositivos por organización', 'Seguimiento del estado y la señal de los dispositivos'],
+          planned: ['Mayor cobertura de nodos remotos', 'Integración con el riego'],
+        },
+        {
+          title: 'Monitorización de abejas',
+          summary: 'Primero la telemetría ambiental; el audio y el análisis con aprendizaje automático están previstos.',
+          implemented: ['Canal de telemetría genérico para sensores'],
+          planned: ['Peso de la colmena con HX711', 'Captura de audio INMP441', 'Análisis de colmenas con aprendizaje automático'],
+        },
+      ],
+    },
+    demo: {
+      title: 'Demo de telemetría',
+      copy: 'Valores simulados, solo con fines de demostración.',
+      tag: 'DATOS DE DEMO',
+      labels: {
+        temperature: 'Temperatura',
+        humidity: 'Humedad',
+        soilMoisture: 'Humedad del suelo',
+        battery: 'Batería',
+        signalStrength: 'Intensidad de señal',
+        deviceStatus: 'Estado del dispositivo',
+        lastSeen: 'Última conexión',
+        trendAria: 'Gráfico de telemetría',
+      },
+      status: {
+        online: 'en línea',
+        degraded: 'degradado',
+      },
+    },
+    hardware: {
+      title: 'Hardware',
+      copy: 'Placas y sensores con firmware en el repositorio, y el hardware previsto.',
+      groups: [
+        { key: 'boards', title: 'Placas', items: ['ESP32', 'ESP8266'], planned: false },
+        { key: 'climate', title: 'Temperatura y humedad', items: ['DHT22'], planned: false },
+        { key: 'precision', title: 'Clima de precisión', items: ['SHT31'], planned: true },
+        { key: 'soil', title: 'Suelo', items: ['Sensores de humedad del suelo'], planned: true },
+        { key: 'weight', title: 'Peso', items: ['HX711 + célula de carga'], planned: true },
+        { key: 'audio', title: 'Audio', items: ['INMP441'], planned: true },
+        { key: 'edge', title: 'Edge/Pasarela', items: ['Raspberry Pi'], planned: true },
+      ],
+    },
+    security: {
+      title: 'Registro seguro de dispositivos',
+      copy: 'En producción, cada dispositivo se registra una sola vez con un token de un solo uso y recibe sus propias credenciales MQTT. Después, el broker comprueba cada conexión y solo permite que un dispositivo publique en sus propios topics.',
+      ariaLabel: 'Flujo de seguridad',
+      plannedNote: 'Previsto: certificados X.509 por dispositivo y mTLS.',
+      flow: ['Token de un solo uso', 'Registro HTTPS', 'Identidad del dispositivo', 'MQTT sobre TLS', 'ACL por dispositivo', 'Telemetría'],
+    },
+    stack: {
+      title: 'Tecnologías',
+      copy: 'Las tecnologías de las capas embebida, de transporte, backend y frontend.',
+      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'TLS', '.NET', 'Prometheus', 'Grafana'],
+    },
+    openSource: {
+      title: 'Desarrollado en abierto.',
+      copy: 'AgroNode se desarrolla públicamente, con colaboradores de sistemas embebidos y de software.',
+      links: [
+        { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+        { label: 'Incidencias', href: 'https://github.com/AgroNode/agronode/issues' },
+        { label: 'Documentación', href: 'https://github.com/AgroNode/agronode/tree/main/agronode/docs' },
+        { label: 'Hoja de ruta', href: 'https://github.com/AgroNode/agronode/blob/main/agronode/docs/ARCHITECTURE_ROADMAP.md' },
+        { label: 'Colaborar', href: 'https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md' },
+      ],
+    },
+    roadmap: {
+      title: 'Hoja de ruta',
+      plannedTag: 'PREVISTO',
+      years: {
+        '2026': ['Registro de dispositivos', 'Aprovisionamiento seguro', 'Integración de VerneMQ', 'TimescaleDB', 'Reglas difusas', 'Servidor MCP', 'Despliegue en invernadero', 'Despliegue en huerto frutal'],
+        '2027': ['Certificados X.509 por dispositivo y mTLS', 'Servicio de ingesta separado', 'Trazas con OpenTelemetry', 'Integraciones de meteorología, Telegram, correo y Home Assistant', 'Riego automatizado', 'Monitorización de abejas', 'Edge AI', 'Más hardware compatible'],
+      },
+    },
+    faq: {
+      title: 'Preguntas frecuentes',
+      items: [
+        { question: '¿AgroNode es gratuito?', answer: 'Sí. El código es abierto con licencia MIT. Solo pagas tus sensores y tu servidor.' },
+        { question: '¿Qué hardware necesito?', answer: 'Una placa ESP32 con un sensor de temperatura y humedad DHT22, wifi y un ordenador o servidor con Docker.' },
+        { question: '¿Necesito una suscripción en la nube?', answer: 'No. AgroNode se instala en tu propio servidor, así que las lecturas se quedan donde tú decidas.' },
+        { question: '¿Puede controlar ventiladores o bombas?', answer: 'Una regla puede enviar una orden de activación a un receptor ESP32 que acciona el equipo. La automatización completa del riego está prevista.' },
+        { question: '¿Envía alertas por correo o SMS?', answer: 'Todavía no. Hoy el panel muestra las lecturas que están fuera del rango permitido. Las notificaciones por correo y Telegram están previstas.' },
+        { question: '¿Se puede usar en España y en la UE?', answer: 'Sí. AgroNode no está ligado a una región ni a un servicio alojado. Las explotaciones agrícolas pueden usarlo en su propio servidor, en España y en otros países.' },
+      ],
+    },
+    fosdem: {
+      title: 'AgroNode se prepara para FOSDEM 2027',
+      copy: 'AgroNode se prepara como proyecto IoT de código abierto que muestra dispositivos embebidos, MQTT, identidad de dispositivos, infraestructura backend, telemetría y despliegues reales.',
+      items: ['Dispositivos embebidos', 'MQTT', 'Identidad de dispositivos', 'Infraestructura backend', 'Telemetría', 'Despliegues reales'],
+    },
+    contributing: {
+      title: 'Colaborar',
+      copy: 'AgroNode da la bienvenida a colaboradores de sistemas embebidos, backend, frontend, DevOps e investigación. Las incidencias abiertas y la guía para colaborar están en el repositorio principal.',
+      cta: 'Empezar a colaborar',
+    },
+    footer: {
+      slogan: 'Infraestructura abierta para el mundo físico.',
+      github: 'GitHub',
+      docs: 'Documentación',
+      contributing: 'Colaborar',
     },
   },
 } as const
