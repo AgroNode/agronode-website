@@ -11,9 +11,10 @@ export const translations = {
     meta: {
       title: 'AgroNode · Open infrastructure for the physical world',
       description:
-        'AgroNode connects sensors, devices and real-world environments to modern software infrastructure.',
+        'AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.',
     },
     nav: {
+      features: 'Features',
       architecture: 'Architecture',
       useCases: 'Use Cases',
       demo: 'Demo',
@@ -25,13 +26,13 @@ export const translations = {
     hero: {
       badge: 'OPEN SOURCE · IoT',
       title: 'Open infrastructure for the physical world.',
-      lead: 'AgroNode connects sensors, devices and real-world environments to modern software infrastructure.',
+      lead: 'AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.',
       flowAria: 'AgroNode data flow',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Data', 'Dashboard'],
     },
     whatIs: {
       title: 'What is AgroNode?',
-      copy: 'AgroNode is open-source IoT infrastructure focused on connecting physical systems to modern software platforms. It is not a dashboard product or SaaS panel: it is reusable infrastructure for sensors, devices, telemetry transport, identity and backend services.',
+      copy: 'AgroNode collects sensor readings from ESP32 devices over MQTT, stores them as time series, evaluates rules and shows everything on a live dashboard. When a rule fires, it can send a command to another device, such as a fan or pump controller. It is open source under the MIT license and runs on your own server with Docker Compose.',
       audienceAria: 'Primary audiences',
       audience: [
         'FOSDEM attendees',
@@ -43,6 +44,18 @@ export const translations = {
         'Makers',
         'Researchers',
         'Potential contributors',
+      ],
+    },
+    features: {
+      title: 'What AgroNode does',
+      copy: 'These features are in the main repository today.',
+      items: [
+        { title: 'Live dashboard', copy: 'Readings arrive over WebSocket as devices send them, with historical charts for every sensor.' },
+        { title: 'Threshold and fuzzy rules', copy: 'Set a simple min/max limit, or combine several sensors into rules that react gradually.' },
+        { title: 'Device control', copy: 'A rule can send an activation command over MQTT to the same device or a different one.' },
+        { title: 'Devices and organizations', copy: 'A device registry with status and signal strength, and separate access for each organization.' },
+        { title: 'Time-series storage', copy: 'TimescaleDB keeps the readings, while PostgreSQL holds devices, users and rules.' },
+        { title: 'Monitoring and AI access', copy: 'Prometheus and Grafana watch the system. An MCP server lets AI assistants read devices and telemetry.' },
       ],
     },
     architecture: {
@@ -67,26 +80,26 @@ export const translations = {
       cards: [
         {
           title: 'Greenhouse',
-          summary: 'Temperature, humidity and soil monitoring.',
-          implemented: ['Temperature telemetry', 'Humidity telemetry', 'Soil moisture telemetry'],
-          planned: ['Automated control loops', 'Predictive environmental alerts'],
+          summary: 'Temperature and humidity monitoring with automatic rules.',
+          implemented: ['Temperature and humidity telemetry (DHT22)', 'Threshold and fuzzy rules', 'Activation commands to other devices'],
+          planned: ['Soil moisture sensor firmware', 'Weather data in rules'],
         },
         {
           title: 'Orchard',
           summary: 'Environmental monitoring across an orchard.',
-          implemented: ['Distributed environmental telemetry', 'Device health and signal tracking'],
+          implemented: ['Multiple devices per organization', 'Device status and signal tracking'],
           planned: ['Expanded remote node coverage', 'Irrigation integration workflows'],
         },
         {
           title: 'Bee monitoring',
-          summary: 'Environmental and audio telemetry with future machine-learning analysis.',
-          implemented: ['Environmental telemetry pipeline'],
-          planned: ['INMP441 audio ingestion', 'Machine-learning assisted hive analysis'],
+          summary: 'Environmental telemetry first, with audio and machine-learning analysis planned.',
+          implemented: ['General sensor telemetry pipeline'],
+          planned: ['Hive weight with HX711', 'INMP441 audio ingestion', 'Machine-learning assisted hive analysis'],
         },
       ],
     },
     demo: {
-      title: 'Live telemetry demo',
+      title: 'Telemetry demo',
       copy: 'Simulated dashboard values for demonstration only.',
       tag: 'DEMO DATA',
       labels: {
@@ -106,44 +119,46 @@ export const translations = {
     },
     hardware: {
       title: 'Hardware',
-      copy: 'Reference hardware currently used across environmental and edge deployments.',
+      copy: 'Boards and sensors with firmware in the repository, and the hardware planned next.',
       groups: [
-        { key: 'environmental', title: 'Environmental', items: ['ESP32', 'SHT31'] },
-        { key: 'soil', title: 'Soil', items: ['Soil moisture sensors'] },
-        { key: 'weight', title: 'Weight', items: ['HX711 + load cell'] },
-        { key: 'audio', title: 'Audio', items: ['INMP441'] },
-        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'] },
+        { key: 'boards', title: 'Boards', items: ['ESP32', 'ESP8266'], planned: false },
+        { key: 'climate', title: 'Temperature and humidity', items: ['DHT22'], planned: false },
+        { key: 'precision', title: 'Precision climate', items: ['SHT31'], planned: true },
+        { key: 'soil', title: 'Soil', items: ['Soil moisture sensors'], planned: true },
+        { key: 'weight', title: 'Weight', items: ['HX711 + load cell'], planned: true },
+        { key: 'audio', title: 'Audio', items: ['INMP441'], planned: true },
+        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'], planned: true },
       ],
     },
     security: {
       title: 'Secure device onboarding',
-      copy: 'Identity is attached to each device and enforced at broker boundaries before telemetry acceptance.',
+      copy: 'In a production deployment, each device registers once with a one-time token and receives its own MQTT credentials. The broker then checks every connection and lets a device publish only to its own topics.',
       ariaLabel: 'Security flow',
-      plannedNote: 'Planned components: Device Registry hardening and expanded provisioning workflows.',
-      flow: ['Device Certificate', 'Device Registry', 'Device Identity', 'VerneMQ', 'mTLS + ACL', 'Telemetry'],
+      plannedNote: 'Planned: X.509 device certificates and mTLS.',
+      flow: ['One-time token', 'HTTPS registration', 'Device identity', 'MQTT over TLS', 'Per-device ACL', 'Telemetry'],
     },
     stack: {
       title: 'Technology stack',
       copy: 'Core technologies powering embedded, transport, backend and frontend layers.',
-      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'mTLS'],
+      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'TLS', '.NET', 'Prometheus', 'Grafana'],
     },
     openSource: {
       title: 'Built in the open.',
       copy: 'AgroNode is developed publicly for contributors across embedded and software disciplines.',
       links: [
-        { label: 'GitHub', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Issues', href: 'https://github.com/osmanhadzic/agronode/issues' },
-        { label: 'Documentation', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Roadmap', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Contributing', href: 'https://github.com/osmanhadzic/agronode' },
+        { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+        { label: 'Issues', href: 'https://github.com/AgroNode/agronode/issues' },
+        { label: 'Documentation', href: 'https://github.com/AgroNode/agronode/tree/main/agronode/docs' },
+        { label: 'Roadmap', href: 'https://github.com/AgroNode/agronode/blob/main/agronode/docs/ARCHITECTURE_ROADMAP.md' },
+        { label: 'Contributing', href: 'https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md' },
       ],
     },
     roadmap: {
       title: 'Roadmap',
       plannedTag: 'PLANNED',
       years: {
-        '2026': ['Device Registry', 'Secure device provisioning', 'VerneMQ integration', 'TimescaleDB', 'Greenhouse deployment', 'Orchard deployment'],
-        '2027': ['Bee monitoring', 'Edge AI', 'Automated irrigation', 'Device fleet management', 'Additional hardware integrations', 'Community contributions'],
+        '2026': ['Device Registry', 'Secure device provisioning', 'VerneMQ integration', 'TimescaleDB', 'Fuzzy rules', 'MCP server', 'Greenhouse deployment', 'Orchard deployment'],
+        '2027': ['X.509 device certificates and mTLS', 'Separate ingestion service', 'OpenTelemetry tracing', 'Weather, Telegram, email and Home Assistant integrations', 'Automated irrigation', 'Bee monitoring', 'Edge AI', 'Additional hardware integrations'],
       },
     },
     fosdem: {
@@ -153,7 +168,7 @@ export const translations = {
     },
     contributing: {
       title: 'Contributing',
-      copy: 'AgroNode welcomes contributors from embedded, backend, frontend, DevOps and research backgrounds. Open issues and discussions are available in the main repository.',
+      copy: 'AgroNode welcomes contributors from embedded, backend, frontend, DevOps and research backgrounds. Open issues and the contributing guide are in the main repository.',
       cta: 'Start contributing',
     },
     footer: {
@@ -167,9 +182,10 @@ export const translations = {
     meta: {
       title: 'AgroNode · Infrastruttura aperta per il mondo fisico',
       description:
-        'AgroNode collega sensori, dispositivi e ambienti reali all’infrastruttura software moderna.',
+        'AgroNode è una piattaforma IoT open-source per serre e agricoltura: sensori ESP32, MQTT, un backend Go e una dashboard in tempo reale.',
     },
     nav: {
+      features: 'Funzionalità',
       architecture: 'Architettura',
       useCases: 'Casi d’uso',
       demo: 'Demo',
@@ -181,13 +197,13 @@ export const translations = {
     hero: {
       badge: 'OPEN SOURCE · IoT',
       title: 'Infrastruttura aperta per il mondo fisico.',
-      lead: 'AgroNode collega sensori, dispositivi e ambienti reali all’infrastruttura software moderna.',
+      lead: 'AgroNode è una piattaforma IoT open-source per serre e agricoltura: sensori ESP32, MQTT, un backend Go e una dashboard in tempo reale.',
       flowAria: 'Flusso dati AgroNode',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Dati', 'Dashboard'],
     },
     whatIs: {
       title: 'Cos’è AgroNode?',
-      copy: 'AgroNode è un’infrastruttura IoT open-source orientata alla connessione dei sistemi fisici con piattaforme software moderne. Non è un prodotto dashboard o un pannello SaaS: è un’infrastruttura riutilizzabile per sensori, dispositivi, trasporto telemetria, identità e servizi backend.',
+      copy: 'AgroNode raccoglie le letture dei sensori dai dispositivi ESP32 tramite MQTT, le archivia come serie temporali, valuta le regole e mostra tutto su una dashboard in tempo reale. Quando una regola si attiva, può inviare un comando a un altro dispositivo, ad esempio il controller di una ventola o di una pompa. È open source con licenza MIT e funziona sul proprio server con Docker Compose.',
       audienceAria: 'Pubblico principale',
       audience: [
         'Partecipanti FOSDEM',
@@ -199,6 +215,18 @@ export const translations = {
         'Makers',
         'Ricercatori',
         'Potenziali contributori',
+      ],
+    },
+    features: {
+      title: 'Cosa fa AgroNode',
+      copy: 'Queste funzionalità sono già presenti nel repository principale.',
+      items: [
+        { title: 'Dashboard in tempo reale', copy: 'Le letture arrivano via WebSocket appena i dispositivi le inviano, con grafici storici per ogni sensore.' },
+        { title: 'Regole a soglia e fuzzy', copy: 'Si può impostare un semplice limite min/max o combinare più sensori in regole che reagiscono gradualmente.' },
+        { title: 'Controllo dei dispositivi', copy: 'Una regola può inviare un comando di attivazione via MQTT allo stesso dispositivo o a un altro.' },
+        { title: 'Dispositivi e organizzazioni', copy: 'Un registro dei dispositivi con stato e intensità del segnale, e accesso separato per ogni organizzazione.' },
+        { title: 'Archivio di serie temporali', copy: 'TimescaleDB conserva le letture, mentre PostgreSQL contiene dispositivi, utenti e regole.' },
+        { title: 'Monitoraggio e accesso AI', copy: 'Prometheus e Grafana controllano il sistema. Un server MCP permette agli assistenti AI di leggere dispositivi e telemetria.' },
       ],
     },
     architecture: {
@@ -215,26 +243,26 @@ export const translations = {
       cards: [
         {
           title: 'Serra',
-          summary: 'Monitoraggio di temperatura, umidità e umidità del suolo.',
-          implemented: ['Telemetria temperatura', 'Telemetria umidità', 'Telemetria umidità del suolo'],
-          planned: ['Loop di controllo automatico', 'Avvisi ambientali predittivi'],
+          summary: 'Monitoraggio di temperatura e umidità con regole automatiche.',
+          implemented: ['Telemetria di temperatura e umidità (DHT22)', 'Regole a soglia e fuzzy', 'Comandi di attivazione ad altri dispositivi'],
+          planned: ['Firmware per sensori di umidità del suolo', 'Dati meteo nelle regole'],
         },
         {
           title: 'Frutteto',
           summary: 'Monitoraggio ambientale distribuito in un frutteto.',
-          implemented: ['Telemetria ambientale distribuita', 'Monitoraggio stato dispositivi e segnale'],
+          implemented: ['Più dispositivi per organizzazione', 'Monitoraggio di stato e segnale dei dispositivi'],
           planned: ['Espansione copertura nodi remoti', 'Workflow integrazione irrigazione'],
         },
         {
           title: 'Monitoraggio api',
-          summary: 'Telemetria ambientale e audio con futura analisi machine learning.',
-          implemented: ['Pipeline telemetrica ambientale'],
-          planned: ['Ingestione audio INMP441', 'Analisi alveari assistita da machine learning'],
+          summary: 'Prima la telemetria ambientale; audio e analisi machine learning sono pianificati.',
+          implemented: ['Pipeline telemetrica generica per sensori'],
+          planned: ['Peso dell’alveare con HX711', 'Ingestione audio INMP441', 'Analisi alveari assistita da machine learning'],
         },
       ],
     },
     demo: {
-      title: 'Demo telemetria live',
+      title: 'Demo telemetria',
       copy: 'Valori dashboard simulati solo a scopo dimostrativo.',
       tag: 'DATI DEMO',
       labels: {
@@ -254,44 +282,46 @@ export const translations = {
     },
     hardware: {
       title: 'Hardware',
-      copy: 'Hardware di riferimento attualmente utilizzato in deployment ambientali ed edge.',
+      copy: 'Schede e sensori con firmware nel repository, e l’hardware pianificato.',
       groups: [
-        { key: 'environmental', title: 'Ambientale', items: ['ESP32', 'SHT31'] },
-        { key: 'soil', title: 'Suolo', items: ['Sensori umidità suolo'] },
-        { key: 'weight', title: 'Peso', items: ['HX711 + cella di carico'] },
-        { key: 'audio', title: 'Audio', items: ['INMP441'] },
-        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'] },
+        { key: 'boards', title: 'Schede', items: ['ESP32', 'ESP8266'], planned: false },
+        { key: 'climate', title: 'Temperatura e umidità', items: ['DHT22'], planned: false },
+        { key: 'precision', title: 'Clima di precisione', items: ['SHT31'], planned: true },
+        { key: 'soil', title: 'Suolo', items: ['Sensori umidità suolo'], planned: true },
+        { key: 'weight', title: 'Peso', items: ['HX711 + cella di carico'], planned: true },
+        { key: 'audio', title: 'Audio', items: ['INMP441'], planned: true },
+        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'], planned: true },
       ],
     },
     security: {
       title: 'Onboarding sicuro dei dispositivi',
-      copy: 'L’identità è associata a ogni dispositivo e applicata ai confini del broker prima dell’accettazione della telemetria.',
+      copy: 'In un deployment di produzione, ogni dispositivo si registra una sola volta con un token monouso e riceve le proprie credenziali MQTT. Il broker verifica poi ogni connessione e consente al dispositivo di pubblicare solo sui propri topic.',
       ariaLabel: 'Flusso di sicurezza',
-      plannedNote: 'Componenti pianificati: hardening del Device Registry e workflow di provisioning estesi.',
-      flow: ['Certificato dispositivo', 'Registro dispositivi', 'Identità dispositivo', 'VerneMQ', 'mTLS + ACL', 'Telemetria'],
+      plannedNote: 'Pianificato: certificati X.509 per i dispositivi e mTLS.',
+      flow: ['Token monouso', 'Registrazione HTTPS', 'Identità dispositivo', 'MQTT su TLS', 'ACL per dispositivo', 'Telemetria'],
     },
     stack: {
       title: 'Stack tecnologico',
       copy: 'Tecnologie chiave per livelli embedded, trasporto, backend e frontend.',
-      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'mTLS'],
+      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'TLS', '.NET', 'Prometheus', 'Grafana'],
     },
     openSource: {
       title: 'Costruito in pubblico.',
       copy: 'AgroNode viene sviluppato pubblicamente per contributori da discipline embedded e software.',
       links: [
-        { label: 'GitHub', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Issue', href: 'https://github.com/osmanhadzic/agronode/issues' },
-        { label: 'Documentazione', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Roadmap', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Contribuire', href: 'https://github.com/osmanhadzic/agronode' },
+        { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+        { label: 'Issue', href: 'https://github.com/AgroNode/agronode/issues' },
+        { label: 'Documentazione', href: 'https://github.com/AgroNode/agronode/tree/main/agronode/docs' },
+        { label: 'Roadmap', href: 'https://github.com/AgroNode/agronode/blob/main/agronode/docs/ARCHITECTURE_ROADMAP.md' },
+        { label: 'Contribuire', href: 'https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md' },
       ],
     },
     roadmap: {
       title: 'Roadmap',
       plannedTag: 'PIANIFICATO',
       years: {
-        '2026': ['Registro dispositivi', 'Provisioning sicuro dispositivi', 'Integrazione VerneMQ', 'TimescaleDB', 'Deployment serra', 'Deployment frutteto'],
-        '2027': ['Monitoraggio api', 'Edge AI', 'Irrigazione automatizzata', 'Gestione flotta dispositivi', 'Integrazioni hardware aggiuntive', 'Contributi della community'],
+        '2026': ['Registro dispositivi', 'Provisioning sicuro dispositivi', 'Integrazione VerneMQ', 'TimescaleDB', 'Regole fuzzy', 'MCP server', 'Deployment serra', 'Deployment frutteto'],
+        '2027': ['Certificati X.509 per i dispositivi e mTLS', 'Servizio di ingestione separato', 'Tracing OpenTelemetry', 'Integrazioni meteo, Telegram, email e Home Assistant', 'Irrigazione automatizzata', 'Monitoraggio api', 'Edge AI', 'Integrazioni hardware aggiuntive'],
       },
     },
     fosdem: {
@@ -301,7 +331,7 @@ export const translations = {
     },
     contributing: {
       title: 'Contribuire',
-      copy: 'AgroNode accoglie contributori da background embedded, backend, frontend, DevOps e ricerca. Issue e discussioni aperte sono disponibili nel repository principale.',
+      copy: 'AgroNode accoglie contributori da background embedded, backend, frontend, DevOps e ricerca. Le issue aperte e la guida per contribuire sono nel repository principale.',
       cta: 'Inizia a contribuire',
     },
     footer: {
@@ -315,9 +345,10 @@ export const translations = {
     meta: {
       title: 'AgroNode · Offene Infrastruktur für die physische Welt',
       description:
-        'AgroNode verbindet Sensoren, Geräte und reale Umgebungen mit moderner Software-Infrastruktur.',
+        'AgroNode ist eine Open-Source-IoT-Plattform für Gewächshäuser und Landwirtschaft: ESP32-Sensoren, MQTT, ein Go-Backend und ein Live-Dashboard.',
     },
     nav: {
+      features: 'Funktionen',
       architecture: 'Architektur',
       useCases: 'Anwendungsfälle',
       demo: 'Demo',
@@ -329,13 +360,13 @@ export const translations = {
     hero: {
       badge: 'OPEN SOURCE · IoT',
       title: 'Offene Infrastruktur für die physische Welt.',
-      lead: 'AgroNode verbindet Sensoren, Geräte und reale Umgebungen mit moderner Software-Infrastruktur.',
+      lead: 'AgroNode ist eine Open-Source-IoT-Plattform für Gewächshäuser und Landwirtschaft: ESP32-Sensoren, MQTT, ein Go-Backend und ein Live-Dashboard.',
       flowAria: 'AgroNode Datenfluss',
       flow: ['ESP32', 'MQTT', 'AgroNode', 'Daten', 'Dashboard'],
     },
     whatIs: {
       title: 'Was ist AgroNode?',
-      copy: 'AgroNode ist eine Open-Source-IoT-Infrastruktur, die physische Systeme mit modernen Software-Plattformen verbindet. Es ist kein Dashboard-Produkt und kein SaaS-Panel: Es ist wiederverwendbare Infrastruktur für Sensoren, Geräte, Telemetrie-Transport, Identität und Backend-Dienste.',
+      copy: 'AgroNode sammelt Sensorwerte von ESP32-Geräten über MQTT, speichert sie als Zeitreihen, wertet Regeln aus und zeigt alles auf einem Live-Dashboard. Wenn eine Regel auslöst, kann sie einen Befehl an ein anderes Gerät senden, etwa an eine Lüfter- oder Pumpensteuerung. AgroNode ist Open Source unter der MIT-Lizenz und läuft mit Docker Compose auf dem eigenen Server.',
       audienceAria: 'Hauptzielgruppen',
       audience: [
         'FOSDEM-Teilnehmende',
@@ -347,6 +378,18 @@ export const translations = {
         'Makers',
         'Forschende',
         'Potenzielle Mitwirkende',
+      ],
+    },
+    features: {
+      title: 'Was AgroNode kann',
+      copy: 'Diese Funktionen sind bereits im Hauptrepository enthalten.',
+      items: [
+        { title: 'Live-Dashboard', copy: 'Messwerte kommen per WebSocket an, sobald Geräte sie senden, mit Verlaufsdiagrammen für jeden Sensor.' },
+        { title: 'Schwellwert- und Fuzzy-Regeln', copy: 'Ein einfacher Min/Max-Grenzwert oder Regeln, die mehrere Sensoren kombinieren und abgestuft reagieren.' },
+        { title: 'Gerätesteuerung', copy: 'Eine Regel kann per MQTT einen Aktivierungsbefehl an dasselbe oder ein anderes Gerät senden.' },
+        { title: 'Geräte und Organisationen', copy: 'Ein Geräteregister mit Status und Signalstärke sowie getrenntem Zugriff für jede Organisation.' },
+        { title: 'Zeitreihenspeicher', copy: 'TimescaleDB speichert die Messwerte, PostgreSQL enthält Geräte, Benutzer und Regeln.' },
+        { title: 'Monitoring und KI-Zugriff', copy: 'Prometheus und Grafana überwachen das System. Über einen MCP-Server können KI-Assistenten Geräte und Telemetrie lesen.' },
       ],
     },
     architecture: {
@@ -363,26 +406,26 @@ export const translations = {
       cards: [
         {
           title: 'Gewächshaus',
-          summary: 'Überwachung von Temperatur, Luftfeuchte und Bodenfeuchte.',
-          implemented: ['Temperatur-Telemetrie', 'Luftfeuchte-Telemetrie', 'Bodenfeuchte-Telemetrie'],
-          planned: ['Automatisierte Regelkreise', 'Prädiktive Umgebungswarnungen'],
+          summary: 'Überwachung von Temperatur und Luftfeuchte mit automatischen Regeln.',
+          implemented: ['Temperatur- und Luftfeuchte-Telemetrie (DHT22)', 'Schwellwert- und Fuzzy-Regeln', 'Aktivierungsbefehle an andere Geräte'],
+          planned: ['Firmware für Bodenfeuchtesensoren', 'Wetterdaten in Regeln'],
         },
         {
           title: 'Obstgarten',
           summary: 'Umweltmonitoring über einen gesamten Obstgarten hinweg.',
-          implemented: ['Verteilte Umweltelemetrie', 'Gerätegesundheit und Signalüberwachung'],
+          implemented: ['Mehrere Geräte pro Organisation', 'Gerätestatus und Signalüberwachung'],
           planned: ['Erweiterung entfernter Knotenabdeckung', 'Bewässerungs-Integrationsabläufe'],
         },
         {
           title: 'Bienenmonitoring',
-          summary: 'Umwelt- und Audio-Telemetrie mit künftiger Machine-Learning-Analyse.',
-          implemented: ['Umwelt-Telemetriepipeline'],
-          planned: ['INMP441 Audio-Ingestion', 'ML-gestützte Stockanalyse'],
+          summary: 'Zuerst Umwelt-Telemetrie; Audio und Machine-Learning-Analyse sind geplant.',
+          implemented: ['Allgemeine Sensor-Telemetriepipeline'],
+          planned: ['Stockgewicht mit HX711', 'INMP441 Audio-Ingestion', 'ML-gestützte Stockanalyse'],
         },
       ],
     },
     demo: {
-      title: 'Live-Telemetrie-Demo',
+      title: 'Telemetrie-Demo',
       copy: 'Simulierte Dashboard-Werte nur zu Demonstrationszwecken.',
       tag: 'DEMO-DATEN',
       labels: {
@@ -402,44 +445,46 @@ export const translations = {
     },
     hardware: {
       title: 'Hardware',
-      copy: 'Referenzhardware für aktuelle Umwelt- und Edge-Deployments.',
+      copy: 'Boards und Sensoren mit Firmware im Repository sowie die als Nächstes geplante Hardware.',
       groups: [
-        { key: 'environmental', title: 'Umwelt', items: ['ESP32', 'SHT31'] },
-        { key: 'soil', title: 'Boden', items: ['Bodenfeuchtesensoren'] },
-        { key: 'weight', title: 'Gewicht', items: ['HX711 + Wägezelle'] },
-        { key: 'audio', title: 'Audio', items: ['INMP441'] },
-        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'] },
+        { key: 'boards', title: 'Boards', items: ['ESP32', 'ESP8266'], planned: false },
+        { key: 'climate', title: 'Temperatur und Luftfeuchte', items: ['DHT22'], planned: false },
+        { key: 'precision', title: 'Präzisionsklima', items: ['SHT31'], planned: true },
+        { key: 'soil', title: 'Boden', items: ['Bodenfeuchtesensoren'], planned: true },
+        { key: 'weight', title: 'Gewicht', items: ['HX711 + Wägezelle'], planned: true },
+        { key: 'audio', title: 'Audio', items: ['INMP441'], planned: true },
+        { key: 'edge', title: 'Edge/Gateway', items: ['Raspberry Pi'], planned: true },
       ],
     },
     security: {
       title: 'Sicheres Geräte-Onboarding',
-      copy: 'Die Identität ist an jedes Gerät gebunden und wird an Broker-Grenzen durchgesetzt, bevor Telemetrie akzeptiert wird.',
+      copy: 'In einer Produktionsumgebung registriert sich jedes Gerät einmalig mit einem Einmal-Token und erhält eigene MQTT-Zugangsdaten. Der Broker prüft danach jede Verbindung und lässt ein Gerät nur in seine eigenen Topics publizieren.',
       ariaLabel: 'Sicherheitsfluss',
-      plannedNote: 'Geplante Komponenten: Device Registry Hardening und erweiterte Provisioning-Workflows.',
-      flow: ['Gerätezertifikat', 'Geräteregister', 'Geräteidentität', 'VerneMQ', 'mTLS + ACL', 'Telemetrie'],
+      plannedNote: 'Geplant: X.509-Gerätezertifikate und mTLS.',
+      flow: ['Einmal-Token', 'HTTPS-Registrierung', 'Geräteidentität', 'MQTT über TLS', 'ACL pro Gerät', 'Telemetrie'],
     },
     stack: {
       title: 'Technologie-Stack',
       copy: 'Kerntechnologien für Embedded-, Transport-, Backend- und Frontend-Ebenen.',
-      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'mTLS'],
+      items: ['ESP32', 'MQTT', 'VerneMQ', 'Go', 'Gin', 'PostgreSQL', 'TimescaleDB', 'React', 'TypeScript', 'Vite', 'Docker', 'TLS', '.NET', 'Prometheus', 'Grafana'],
     },
     openSource: {
       title: 'Offen entwickelt.',
       copy: 'AgroNode wird öffentlich für Mitwirkende aus Embedded- und Software-Disziplinen entwickelt.',
       links: [
-        { label: 'GitHub', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Issues', href: 'https://github.com/osmanhadzic/agronode/issues' },
-        { label: 'Dokumentation', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Roadmap', href: 'https://github.com/osmanhadzic/agronode' },
-        { label: 'Mitwirken', href: 'https://github.com/osmanhadzic/agronode' },
+        { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+        { label: 'Issues', href: 'https://github.com/AgroNode/agronode/issues' },
+        { label: 'Dokumentation', href: 'https://github.com/AgroNode/agronode/tree/main/agronode/docs' },
+        { label: 'Roadmap', href: 'https://github.com/AgroNode/agronode/blob/main/agronode/docs/ARCHITECTURE_ROADMAP.md' },
+        { label: 'Mitwirken', href: 'https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md' },
       ],
     },
     roadmap: {
       title: 'Roadmap',
       plannedTag: 'GEPLANT',
       years: {
-        '2026': ['Geräteregister', 'Sicheres Geräte-Provisioning', 'VerneMQ-Integration', 'TimescaleDB', 'Gewächshaus-Deployment', 'Obstgarten-Deployment'],
-        '2027': ['Bienenmonitoring', 'Edge AI', 'Automatisierte Bewässerung', 'Geräteflotten-Management', 'Zusätzliche Hardware-Integrationen', 'Community-Beiträge'],
+        '2026': ['Geräteregister', 'Sicheres Geräte-Provisioning', 'VerneMQ-Integration', 'TimescaleDB', 'Fuzzy-Regeln', 'MCP Server', 'Gewächshaus-Deployment', 'Obstgarten-Deployment'],
+        '2027': ['X.509-Gerätezertifikate und mTLS', 'Separater Ingestion-Dienst', 'OpenTelemetry-Tracing', 'Integrationen für Wetter, Telegram, E-Mail und Home Assistant', 'Automatisierte Bewässerung', 'Bienenmonitoring', 'Edge AI', 'Zusätzliche Hardware-Integrationen'],
       },
     },
     fosdem: {
@@ -449,7 +494,7 @@ export const translations = {
     },
     contributing: {
       title: 'Mitwirken',
-      copy: 'AgroNode begrüßt Mitwirkende aus Embedded-, Backend-, Frontend-, DevOps- und Forschungsbereichen. Offene Issues und Diskussionen sind im Hauptrepository verfügbar.',
+      copy: 'AgroNode begrüßt Mitwirkende aus Embedded-, Backend-, Frontend-, DevOps- und Forschungsbereichen. Offene Issues und der Leitfaden für Mitwirkende sind im Hauptrepository verfügbar.',
       cta: 'Jetzt beitragen',
     },
     footer: {

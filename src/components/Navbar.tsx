@@ -33,7 +33,7 @@ function Navbar() {
           ))}
           <a
             className="button secondary"
-            href="https://github.com/osmanhadzic/agronode"
+            href="https://github.com/AgroNode/agronode"
             target="_blank"
             rel="noreferrer"
             onClick={handleNavigate}

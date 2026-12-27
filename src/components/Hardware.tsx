@@ -1,12 +1,14 @@
-import { Cpu, Leaf, Mic, Scale, Sprout, TowerControl } from 'lucide-react'
+import { Cpu, Leaf, Mic, Scale, Sprout, Thermometer, TowerControl } from 'lucide-react'
 import { useI18n } from '../i18n/I18nProvider'
 
 const groupIcons = {
-  Environmental: Leaf,
-  Soil: Sprout,
-  Weight: Scale,
-  Audio: Mic,
-  'Edge/Gateway': TowerControl,
+  boards: Cpu,
+  climate: Thermometer,
+  precision: Leaf,
+  soil: Sprout,
+  weight: Scale,
+  audio: Mic,
+  edge: TowerControl,
 }
 
 function Hardware() {
@@ -19,18 +21,7 @@ function Hardware() {
 
       <div className="card-grid hardware-grid">
         {content.hardware.groups.map((group) => {
-          const iconKey =
-            group.key === 'environmental'
-              ? 'Environmental'
-              : group.key === 'soil'
-                ? 'Soil'
-                : group.key === 'weight'
-                  ? 'Weight'
-                  : group.key === 'audio'
-                    ? 'Audio'
-                    : 'Edge/Gateway'
-
-          const Icon = groupIcons[iconKey as keyof typeof groupIcons] ?? Cpu
+          const Icon = groupIcons[group.key]
           return (
             <article key={group.key} className="card">
               <h3>
@@ -41,6 +32,7 @@ function Hardware() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {group.planned && <span className="tag">{content.roadmap.plannedTag}</span>}
             </article>
           )
         })}

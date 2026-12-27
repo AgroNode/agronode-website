@@ -18,7 +18,7 @@ function Hero() {
       </div>
 
       <div className="hero-actions">
-        <a className="button" href="https://github.com/osmanhadzic/agronode" target="_blank" rel="noreferrer">
+        <a className="button" href="https://github.com/AgroNode/agronode" target="_blank" rel="noreferrer">
           View on GitHub
         </a>
         <a className="button secondary" href="#live-demo">

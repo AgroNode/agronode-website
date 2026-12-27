@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { siteUrl } from './config/site'
 import { useI18n } from './i18n/I18nProvider'
 
+const Features = lazy(() => import('./components/Features'))
 const Architecture = lazy(() => import('./components/Architecture'))
 const UseCases = lazy(() => import('./components/UseCases'))
 const TelemetryDemo = lazy(() => import('./components/TelemetryDemo'))
@@ -38,6 +39,7 @@ function App() {
     <>
       <main id="content">
         <Suspense fallback={null}>
+          <Features />
           <Architecture />
           <UseCases />
           <TelemetryDemo />
@@ -54,7 +56,7 @@ function App() {
           <p className="section-copy">
             {content.contributing.copy}
           </p>
-          <a className="button" href="https://github.com/osmanhadzic/agronode" target="_blank" rel="noreferrer">
+          <a className="button" href="https://github.com/AgroNode/agronode/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
             {content.contributing.cta}
           </a>
         </section>

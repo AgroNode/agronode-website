@@ -7,21 +7,21 @@
     <title>AgroNode · Open infrastructure for the physical world</title>
     <meta
       name="description"
-      content="AgroNode connects sensors, devices and real-world environments to modern software infrastructure."
+      content="AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard."
     />
     <link rel="canonical" href="http://localhost:5173/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AgroNode · Open infrastructure for the physical world" />
     <meta
       property="og:description"
-      content="AgroNode connects sensors, devices and real-world environments to modern software infrastructure."
+      content="AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard."
     />
     <meta property="og:url" content="http://localhost:5173/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AgroNode · Open infrastructure for the physical world" />
     <meta
       name="twitter:description"
-      content="AgroNode connects sensors, devices and real-world environments to modern software infrastructure."
+      content="AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard."
     />
     <meta name="twitter:url" content="http://localhost:5173/" />
     <style>
@@ -161,6 +161,9 @@
       .section-copy {
         color: #95ada2;
         max-width: 68ch;
+      }
+
+      .lead {
         margin-inline: auto;
       }
 
@@ -268,12 +271,13 @@
           ☰
         </button>
         <div id="static-nav-links" class="nav-links">
+          <a href="#features" data-i18n="nav.features">Features</a>
           <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
           <a href="#use-cases" data-i18n="nav.useCases">Use Cases</a>
           <a href="#live-demo" data-i18n="nav.demo">Demo</a>
           <a href="#hardware" data-i18n="nav.hardware">Hardware</a>
           <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
-          <a class="button" href="https://github.com/osmanhadzic/agronode" target="_blank" rel="noreferrer"
+          <a class="button" href="https://github.com/AgroNode/agronode" target="_blank" rel="noreferrer"
             data-i18n="nav.github">GitHub</a
           >
           <div class="lang-switch" aria-label="Language switcher">
@@ -290,7 +294,7 @@
         <div class="badge" data-i18n="hero.badge">OPEN SOURCE · IoT</div>
         <h1 id="hero-title" data-i18n="hero.title">Open infrastructure for the physical world.</h1>
         <p class="lead" data-i18n="hero.lead">
-          AgroNode connects sensors, devices and real-world environments to modern software infrastructure.
+          AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.
         </p>
 
         <div class="hero-flow" aria-label="AgroNode data flow" id="hero-flow" data-i18n-aria="hero.flowAria">
@@ -305,7 +309,7 @@
       <section id="what-is" class="section" aria-labelledby="what-is-title">
         <h2 id="what-is-title" data-i18n="whatIs.title">What is AgroNode?</h2>
         <p class="section-copy" data-i18n="whatIs.copy">
-          AgroNode is open-source IoT infrastructure focused on connecting physical systems to modern software platforms. It is not a dashboard product or SaaS panel: it is reusable infrastructure for sensors, devices, telemetry transport, identity and backend services.
+          AgroNode collects sensor readings from ESP32 devices over MQTT, stores them as time series, evaluates rules and shows everything on a live dashboard. When a rule fires, it can send a command to another device, such as a fan or pump controller. It is open source under the MIT license and runs on your own server with Docker Compose.
         </p>
         <ul class="inline-list" aria-label="Primary audiences" id="audience-list" data-i18n-aria="whatIs.audienceAria">
           <li data-i18n="whatIs.audience.0">FOSDEM attendees</li>
@@ -326,49 +330,49 @@
     <script>
       const staticTranslations = {
         en: {
-          nav: { skip: 'Skip to content', architecture: 'Architecture', useCases: 'Use Cases', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
+          nav: { features: 'Features', skip: 'Skip to content', architecture: 'Architecture', useCases: 'Use Cases', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
           hero: {
             badge: 'OPEN SOURCE · IoT',
             title: 'Open infrastructure for the physical world.',
-            lead: 'AgroNode connects sensors, devices and real-world environments to modern software infrastructure.',
+            lead: 'AgroNode is an open-source IoT platform for greenhouses and agriculture: ESP32 sensors, MQTT, a Go backend and a live dashboard.',
             flowAria: 'AgroNode data flow',
             flow: ['ESP32', 'MQTT', 'AgroNode', 'Data', 'Dashboard'],
           },
           whatIs: {
             title: 'What is AgroNode?',
-            copy: 'AgroNode is open-source IoT infrastructure focused on connecting physical systems to modern software platforms. It is not a dashboard product or SaaS panel: it is reusable infrastructure for sensors, devices, telemetry transport, identity and backend services.',
+            copy: 'AgroNode collects sensor readings from ESP32 devices over MQTT, stores them as time series, evaluates rules and shows everything on a live dashboard. When a rule fires, it can send a command to another device, such as a fan or pump controller. It is open source under the MIT license and runs on your own server with Docker Compose.',
             audienceAria: 'Primary audiences',
             audience: ['FOSDEM attendees', 'Open-source developers', 'IoT developers', 'Embedded developers', 'Backend developers', 'DevOps engineers', 'Makers', 'Researchers', 'Potential contributors'],
           },
         },
         it: {
-          nav: { skip: 'Vai al contenuto', architecture: 'Architettura', useCases: 'Casi d’uso', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
+          nav: { features: 'Funzionalità', skip: 'Vai al contenuto', architecture: 'Architettura', useCases: 'Casi d’uso', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
           hero: {
             badge: 'OPEN SOURCE · IoT',
             title: 'Infrastruttura aperta per il mondo fisico.',
-            lead: 'AgroNode collega sensori, dispositivi e ambienti reali all’infrastruttura software moderna.',
+            lead: 'AgroNode è una piattaforma IoT open-source per serre e agricoltura: sensori ESP32, MQTT, un backend Go e una dashboard in tempo reale.',
             flowAria: 'Flusso dati AgroNode',
             flow: ['ESP32', 'MQTT', 'AgroNode', 'Dati', 'Dashboard'],
           },
           whatIs: {
             title: 'Cos’è AgroNode?',
-            copy: 'AgroNode è un’infrastruttura IoT open-source orientata alla connessione dei sistemi fisici con piattaforme software moderne. Non è un prodotto dashboard o un pannello SaaS: è un’infrastruttura riutilizzabile per sensori, dispositivi, trasporto telemetria, identità e servizi backend.',
+            copy: 'AgroNode raccoglie le letture dei sensori dai dispositivi ESP32 tramite MQTT, le archivia come serie temporali, valuta le regole e mostra tutto su una dashboard in tempo reale. Quando una regola si attiva, può inviare un comando a un altro dispositivo, ad esempio il controller di una ventola o di una pompa. È open source con licenza MIT e funziona sul proprio server con Docker Compose.',
             audienceAria: 'Pubblico principale',
             audience: ['Partecipanti FOSDEM', 'Sviluppatori open-source', 'Sviluppatori IoT', 'Sviluppatori embedded', 'Sviluppatori backend', 'Ingegneri DevOps', 'Makers', 'Ricercatori', 'Potenziali contributori'],
           },
         },
         de: {
-          nav: { skip: 'Zum Inhalt springen', architecture: 'Architektur', useCases: 'Anwendungsfälle', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
+          nav: { features: 'Funktionen', skip: 'Zum Inhalt springen', architecture: 'Architektur', useCases: 'Anwendungsfälle', demo: 'Demo', hardware: 'Hardware', roadmap: 'Roadmap', github: 'GitHub' },
           hero: {
             badge: 'OPEN SOURCE · IoT',
             title: 'Offene Infrastruktur für die physische Welt.',
-            lead: 'AgroNode verbindet Sensoren, Geräte und reale Umgebungen mit moderner Software-Infrastruktur.',
+            lead: 'AgroNode ist eine Open-Source-IoT-Plattform für Gewächshäuser und Landwirtschaft: ESP32-Sensoren, MQTT, ein Go-Backend und ein Live-Dashboard.',
             flowAria: 'AgroNode Datenfluss',
             flow: ['ESP32', 'MQTT', 'AgroNode', 'Daten', 'Dashboard'],
           },
           whatIs: {
             title: 'Was ist AgroNode?',
-            copy: 'AgroNode ist eine Open-Source-IoT-Infrastruktur, die physische Systeme mit modernen Software-Plattformen verbindet. Es ist kein Dashboard-Produkt und kein SaaS-Panel: Es ist wiederverwendbare Infrastruktur für Sensoren, Geräte, Telemetrie-Transport, Identität und Backend-Dienste.',
+            copy: 'AgroNode sammelt Sensorwerte von ESP32-Geräten über MQTT, speichert sie als Zeitreihen, wertet Regeln aus und zeigt alles auf einem Live-Dashboard. Wenn eine Regel auslöst, kann sie einen Befehl an ein anderes Gerät senden, etwa an eine Lüfter- oder Pumpensteuerung. AgroNode ist Open Source unter der MIT-Lizenz und läuft mit Docker Compose auf dem eigenen Server.',
             audienceAria: 'Hauptzielgruppen',
             audience: ['FOSDEM-Teilnehmende', 'Open-Source-Entwickler', 'IoT-Entwickler', 'Embedded-Entwickler', 'Backend-Entwickler', 'DevOps-Ingenieure', 'Makers', 'Forschende', 'Potenzielle Mitwirkende'],
           },

@@ -51,11 +51,11 @@ export const techStack = [
 ]
 
 export const openSourceLinks = [
-  { label: 'GitHub', href: 'https://github.com/osmanhadzic/agronode' },
-  { label: 'Issues', href: 'https://github.com/osmanhadzic/agronode/issues' },
-  { label: 'Documentation', href: 'https://github.com/osmanhadzic/agronode' },
-  { label: 'Roadmap', href: 'https://github.com/osmanhadzic/agronode' },
-  { label: 'Contributing', href: 'https://github.com/osmanhadzic/agronode' },
+  { label: 'GitHub', href: 'https://github.com/AgroNode/agronode' },
+  { label: 'Issues', href: 'https://github.com/AgroNode/agronode/issues' },
+  { label: 'Documentation', href: 'https://github.com/AgroNode/agronode' },
+  { label: 'Roadmap', href: 'https://github.com/AgroNode/agronode' },
+  { label: 'Contributing', href: 'https://github.com/AgroNode/agronode' },
 ]
 
 export const roadmap = {
